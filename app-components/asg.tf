@@ -1,0 +1,11 @@
+resource "aws_autoscaling_group" "asg" {
+  desired_capacity                  = var.CAPACITY
+  max_size                          = var.CAP_MAX
+  min_size                          = var.CAP_MIN
+  vpc_zone_identifier               = data.terraform_remote_state.vpc.outputs.PRIVATE_SUBNETS
+  launch_template {
+    id                              = aws_launch_template.ltemplate.id
+    version                         = "$Latest"
+  }
+}
+
