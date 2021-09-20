@@ -1,4 +1,5 @@
 resource "aws_autoscaling_group" "asg" {
+  name                              = "${var.COMPONENT}-${var.ENV}"
   desired_capacity                  = var.CAPACITY
   max_size                          = var.CAP_MAX
   min_size                          = var.CAP_MIN
