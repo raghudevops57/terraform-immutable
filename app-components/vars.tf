@@ -3,7 +3,7 @@ variable "INSTANCE_TYPE"            {}
 variable "COMPONENT"                {}
 variable "APP_PORT"                 {}
 variable "LB_RULE_PRIORITY"         {}
-//variable "BACKEND"                  {}
+variable "BACKEND"                  {}
 variable "APP_VERSION"              {}
 variable "CAPACITY"                 {}
 variable "CAP_MIN"                  {}
