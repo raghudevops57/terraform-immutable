@@ -13,7 +13,7 @@ resource "aws_launch_template" "ltemplate" {
   tag_specifications            {
     resource_type             = "instance"
     tags                      = {
-      Name                    = "test"
+      Name                    = "${var.COMPONENT}-${var.ENV}"
     }
   }
   //user_data = filebase64("${path.module}/example.sh")
