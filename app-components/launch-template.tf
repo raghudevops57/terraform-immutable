@@ -13,6 +13,6 @@ resource "aws_launch_template" "ltemplate" {
       Name                    = "${var.COMPONENT}-${var.ENV}"
     }
   }
-  user_data = filebase64("${path.module}/example.sh")
+  user_data = filebase64("${path.module}/env-${var.ENV}.sh")
 }
 
