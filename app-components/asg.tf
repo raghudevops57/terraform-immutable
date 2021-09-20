@@ -8,5 +8,6 @@ resource "aws_autoscaling_group" "asg" {
     id                              = aws_launch_template.ltemplate.id
     version                         = "$Latest"
   }
+  target_group_arns                 = [aws_lb_target_group.target-group.arn]
 }
 
