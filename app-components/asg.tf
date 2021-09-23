@@ -14,7 +14,7 @@ resource "aws_autoscaling_group" "asg" {
 resource "aws_autoscaling_policy" "scaling" {
   name                              = "${var.COMPONENT}-${var.ENV}-policy"
   scaling_adjustment                = 1
-  adjustment_type                   = "PercentChangeInCapacity"
+  adjustment_type                   = "TargetTrackingScaling"
   cooldown                          = 300
   autoscaling_group_name            = aws_autoscaling_group.asg.name
   target_tracking_configuration       {
