@@ -11,6 +11,7 @@ resource "aws_launch_template" "ltemplate" {
     resource_type             = "instance"
     tags                      = {
       Name                    = "${var.COMPONENT}-${var.ENV}"
+      Monitor                 = "yes"
     }
   }
   user_data = filebase64("${path.module}/env-${var.ENV}.sh")
