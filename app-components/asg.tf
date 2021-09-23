@@ -11,3 +11,17 @@ resource "aws_autoscaling_group" "asg" {
   target_group_arns                 = [aws_lb_target_group.target-group.arn]
 }
 
+resource "aws_autoscaling_policy" "scaling" {
+  name                              = "${var.COMPONENT}-${var.ENV}-policy"
+  scaling_adjustment                = 1
+  adjustment_type                   = "ChangeInCapacity"
+  cooldown                          = 300
+  autoscaling_group_name            = aws_autoscaling_group.asg.name
+  target_tracking_configuration       {
+    predefined_metric_specification   {
+      predefined_metric_type        = "ASGAverageCPUUtilization"
+    }
+    target_value                    = 50.0
+  }
+}
+
